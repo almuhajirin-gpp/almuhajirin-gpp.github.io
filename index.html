@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musholla Al Muhajirin</title>
+<meta name="description" content="Jadwal sholat, imam, kas, tadarus, dan pemilihan ketua DKM Musholla Al Muhajirin GPP RT 05 RW 011.">
+<meta property="og:title" content="Musholla Al Muhajirin GPP">
+<meta property="og:description" content="Jadwal sholat, laporan kas, tadarus bersama, dan pemilihan ketua DKM.">
+<meta name="theme-color" content="#0b5563">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5563'/%3E%3Cpath d='M14 34C14 22 28 22 32 10 36 22 50 22 50 34Z' fill='%23f3f7f2'/%3E%3Cpath d='M12 37H52V54H12Z' fill='%23f3f7f2'/%3E%3Cpath d='M27 54V46C27 42 31 42 32 39 33 42 37 42 37 46V54Z' fill='%23c2410c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c2229);--soft:light-dark(#e9f3f2,#143039);--ink:light-dark(#10292f,#eaf4f3);--mute:light-dark(#4c666c,#a5bfc2);--line:light-dark(#cfdfde,#28474f);--main:light-dark(#0b5563,#7fd0d6);--onmain:light-dark(#ffffff,#08252c);--hot:light-dark(#c2410c,#ff9d6b);--bad:light-dark(#b42318,#ff9a8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:"Reem Kufi",Figtree,sans-serif;line-height:1.15;margin:0;font-weight:600}
+h1{font-size:32px}h2{font-size:25px}h3{font-size:19px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+main,.in{max-width:1080px;margin:auto;padding-inline:max(16px,3vw)}
+main{padding-block:26px 40px;display:grid;gap:30px}
+section{display:grid;gap:14px;align-content:start}
+.mute{color:var(--mute)}.small{font-size:14px}.num{font-variant-numeric:tabular-nums}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.two{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.b{min-height:44px;padding:9px 17px;border:0;border-radius:10px;background:var(--main);color:var(--onmain);font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.b.s{background:var(--soft);color:var(--ink)}.b.x{background:none;color:var(--bad);padding-inline:8px}.b.h{background:var(--hot);color:light-dark(#fff,#2b1003)}
+.b:disabled{opacity:.55;cursor:wait}
+ul.l{list-style:none;margin:0;padding:0}ul.l>li{padding:13px 0;border-top:1px solid var(--line);display:flex;gap:14px;align-items:center}ul.l>li:first-child{border-top:0}
+ul.l>li>:nth-child(2){flex:1}
+.tag{font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.tag.h{background:var(--hot);color:light-dark(#fff,#2b1003)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{padding:8px 7px;text-align:center;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}th{font-size:14px;color:var(--mute);border:0;font-weight:600}
+tr.now td{background:var(--main);color:var(--onmain);font-weight:600}
+@media(max-width:600px){table{font-size:14px}td,th{padding:8px 3px}}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--mute);border-radius:10px;background:var(--bg);font-size:16px;font-weight:400}
+textarea{min-height:90px}form{display:grid;gap:14px}
+dialog{border:0;border-radius:18px;padding:22px;width:min(540px,calc(100vw - 24px));max-height:88vh;overflow:auto;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(4,22,28,.6)}
+#toast{position:fixed;left:50%;bottom:98px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;max-width:min(92vw,480px);width:max-content;z-index:9;font-weight:500}
+.empty{background:var(--soft);border-radius:14px;padding:20px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#hero{position:relative;overflow:hidden;color:#fff;min-height:330px;background:linear-gradient(var(--a),var(--b));isolation:isolate}
+#hero svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#hero .in{padding-block:18px 128px;display:grid;gap:18px}
+#hero .top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+#hero .nm{font:600 20px/1.2 "Reem Kufi",sans-serif}
+#hero .ak{background:rgba(255,255,255,.94);color:#0b3c47;border:0;border-radius:99px;min-height:44px;padding:8px 18px;font-weight:600;cursor:pointer;flex:none}
+#hero h1{font-size:clamp(34px,9vw,52px);line-height:1.05}
+@media(max-width:700px){#hero .in{padding-block:14px 205px;gap:12px}#hero svg{top:auto;height:265px}}
+#hero.mini{min-height:0;background:#0b4f5e}#hero.mini .in{padding-block:14px}#hero.mini .big,#hero.mini svg{display:none}
+</style>
+<div id="demo"></div>
+<header id="hero" style="--a:#0b4f5e;--b:#14798a">
+  <svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g id="langit"></g>
+    <path d="M0 290 C120 262 230 280 340 268 S610 246 800 276 V360 H0Z" fill="#0f5f61" opacity=".55"/>
+    <g>
+      <path d="M333 240 C333 196 386 192 400 160 C414 192 467 196 467 240Z" fill="#f3f7f2"/>
+      <path d="M400 160 C414 192 467 196 467 240 H424 C432 208 416 190 400 160Z" fill="#c6dbd8"/>
+      <path d="M400 160 V142" stroke="#f3f7f2" stroke-width="3"/>
+      <path d="M405 127 a9 9 0 1 0 3 13 a7.500 7.500 0 1 1 -3 -13Z" fill="#ffd9a8"/>
+      <rect x="286" y="240" width="228" height="82" fill="#f3f7f2"/><rect x="442" y="240" width="72" height="82" fill="#c6dbd8"/>
+      <rect x="276" y="233" width="248" height="11" rx="3" fill="#0b4350"/>
+      <path d="M382 322 V280 C382 266 394 264 400 254 C406 264 418 266 418 280 V322Z" fill="#0b4350"/>
+      <g id="jendela" fill="#ffcf8f"><path d="M306 304 V276 C306 268 315 265 319 259 C323 265 332 268 332 276 V304Z"/><path d="M344 304 V276 C344 268 353 265 357 259 C361 265 370 268 370 276 V304Z"/><path d="M430 304 V276 C430 268 439 265 443 259 C447 265 456 268 456 276 V304Z"/><path d="M468 304 V276 C468 268 477 265 481 259 C485 265 494 268 494 276 V304Z"/></g>
+      <rect x="546" y="176" width="30" height="146" fill="#f3f7f2"/><rect x="563" y="176" width="13" height="146" fill="#c6dbd8"/>
+      <rect x="539" y="192" width="44" height="8" rx="2" fill="#0b4350"/>
+      <path d="M544 176 C544 158 557 156 561 138 C565 156 578 158 578 176Z" fill="#c2410c"/>
+    </g>
+    <path d="M0 322 C200 306 560 312 800 320 V360 H0Z" fill="#0a3b44"/>
+    <g fill="#0d5a4c"><ellipse cx="226" cy="298" rx="34" ry="27"/><ellipse cx="196" cy="307" rx="27" ry="19"/><ellipse cx="634" cy="303" rx="36" ry="22"/></g>
+    <g fill="#0a4a40"><ellipse cx="240" cy="306" rx="26" ry="17"/><ellipse cx="652" cy="310" rx="27" ry="15"/></g>
+  </svg>
+  <div class="in">
+    <div class="top"><span class="nm" id="nm">Musholla Al Muhajirin</span><button class="ak" id="ak" data-go="akun">Masuk</button></div>
+    <div class="big"><p id="tgl"></p><h1 id="lanjut">Memuat jadwal</h1><p id="mundur" class="num" style="font-size:20px;font-weight:600"></p></div>
+  </div>
+</header>
+<main id="v" aria-live="off"><p class="mute">Memuat data musholla...</p></main>
+<style>
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1;max-width:130px;background:none;border:0;min-height:62px;padding:7px 2px;display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer}
+nav button[aria-current=page]{color:var(--main)}nav button[aria-current=page] svg{fill:var(--soft)}
+svg.i{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wk{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-radius:16px;overflow:hidden;background:var(--soft)}
+.wk div{padding:13px 2px;text-align:center;font-size:14px}.wk b{display:block;font-size:clamp(17px,4.900vw,23px);font-variant-numeric:tabular-nums}.wk .on{background:var(--main);color:var(--onmain)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr));gap:10px}
+.menu button{background:var(--soft);border:0;border-radius:14px;padding:16px;min-height:98px;display:grid;gap:9px;justify-items:start;align-content:space-between;text-align:start;font-weight:600;cursor:pointer}.menu svg{color:var(--main)}
+.saldo{font:600 clamp(32px,9vw,46px)/1.1 "Reem Kufi",sans-serif;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:42px 1fr;gap:4px 10px;align-items:center;font-size:14px}.bar i{display:block;height:13px;border-radius:0 4px 4px 0;background:var(--main);min-width:2px}.bar i.k{background:var(--hot)}
+.bar .w{display:grid;grid-template-columns:1fr 92px;align-items:center;gap:8px}
+.prog{height:16px;border-radius:99px;background:var(--soft);overflow:hidden}.prog i{display:block;height:100%;background:var(--main)}
+.sr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 26px}
+.sr>div{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sr .no{width:36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:14px;font-weight:600}.sr .done .no{background:var(--main);color:var(--onmain)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:3px}.chips button{flex:none;min-height:44px;padding:8px 15px;border:0;border-radius:99px;background:var(--soft);font-weight:600;cursor:pointer}.chips [aria-pressed=true]{background:var(--main);color:var(--onmain)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}.cal>*{padding:6px 0;min-height:52px;border-radius:9px;font-variant-numeric:tabular-nums}.cal b.d{min-height:0;font-size:13px;color:var(--mute)}.cal small{display:block;font-size:13px;color:var(--mute);line-height:1.1}.cal .ev{background:var(--soft);font-weight:700}.cal .hi{background:var(--main);color:var(--onmain);font-weight:700}.cal .hi small{color:inherit}.cal .lb{color:var(--hot)}.cal .hi.lb{color:var(--onmain)}
+.dt{width:54px;text-align:center;flex:none;font-weight:700;font-size:21px;line-height:1.1}.dt small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+details{border-top:1px solid var(--line)}summary{padding:14px 0;font-weight:600;cursor:pointer;font-size:17px}details>div{display:grid;gap:10px;padding-bottom:20px}
+.ar{font:400 29px/2.1 Amiri,"Traditional Arabic",serif;direction:rtl;text-align:right}
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,330px);gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;scroll-snap-align:start;background:var(--soft)}
+.cal2{background:var(--soft);border-radius:16px;padding:18px;display:grid;gap:12px;align-content:start}
+.info{background:var(--main);color:var(--onmain);border-radius:16px;padding:18px;white-space:pre-line}
+</style>
+<nav id="nav" aria-label="Menu utama"></nav>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+/* ===== Data tetap ===== */
+const WAKTU=['Subuh','Dzuhur','Ashar','Maghrib','Isya'];
+const HARI=['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const HB=['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadhan','Syawal','Dzulqadah','Dzulhijjah'];
+/* Awal bulan Hijriah [tahun,bulan,tanggal]. Rajab, Ramadhan, Syawal, Dzulhijjah, Muharram, Rabiul Awal mengikuti SKB 3 Menteri 2027; bulan lain perkiraan. */
+const AWAL=[[1448,7,'2026-12-10'],[1448,8,'2027-01-09'],[1448,9,'2027-02-08'],[1448,10,'2027-03-10'],[1448,11,'2027-04-09'],[1448,12,'2027-05-08'],[1449,1,'2027-06-06'],[1449,2,'2027-07-06'],[1449,3,'2027-08-04'],[1449,4,'2027-09-02'],[1449,5,'2027-10-02'],[1449,6,'2027-10-31'],[1449,7,'2027-11-30'],[1449,8,'2027-12-29']];
+const ACARA=[[1,1,'Tahun Baru Islam',1],[1,9,'Puasa Tasua'],[1,10,'Puasa Asyura'],[3,12,'Maulid Nabi Muhammad SAW',1],[7,27,'Isra Mikraj Nabi Muhammad SAW',1],[8,15,'Nisfu Syaban'],[9,1,'Awal puasa Ramadhan'],[9,17,'Nuzulul Quran'],[9,21,'Mulai 10 malam terakhir Ramadhan'],[10,1,'Idul Fitri',1],[10,2,'Idul Fitri hari kedua',1],[12,8,'Puasa Tarwiyah'],[12,9,'Puasa Arafah'],[12,10,'Idul Adha',1],[12,11,'Hari Tasyrik (11-13 Dzulhijjah)']];
+const SURAH='Al-Fatihah 7,Al-Baqarah 286,Ali Imran 200,An-Nisa 176,Al-Maidah 120,Al-Anam 165,Al-Araf 206,Al-Anfal 75,At-Taubah 129,Yunus 109,Hud 123,Yusuf 111,Ar-Rad 43,Ibrahim 52,Al-Hijr 99,An-Nahl 128,Al-Isra 111,Al-Kahf 110,Maryam 98,Taha 135,Al-Anbiya 112,Al-Hajj 78,Al-Muminun 118,An-Nur 64,Al-Furqan 77,Asy-Syuara 227,An-Naml 93,Al-Qasas 88,Al-Ankabut 69,Ar-Rum 60,Luqman 34,As-Sajdah 30,Al-Ahzab 73,Saba 54,Fatir 45,Yasin 83,As-Saffat 182,Sad 88,Az-Zumar 75,Gafir 85,Fussilat 54,Asy-Syura 53,Az-Zukhruf 89,Ad-Dukhan 59,Al-Jasiyah 37,Al-Ahqaf 35,Muhammad 38,Al-Fath 29,Al-Hujurat 18,Qaf 45,Az-Zariyat 60,At-Tur 49,An-Najm 62,Al-Qamar 55,Ar-Rahman 78,Al-Waqiah 96,Al-Hadid 29,Al-Mujadilah 22,Al-Hasyr 24,Al-Mumtahanah 13,As-Saff 14,Al-Jumuah 11,Al-Munafiqun 11,At-Tagabun 18,At-Talaq 12,At-Tahrim 12,Al-Mulk 30,Al-Qalam 52,Al-Haqqah 52,Al-Maarij 44,Nuh 28,Al-Jinn 28,Al-Muzzammil 20,Al-Muddassir 56,Al-Qiyamah 40,Al-Insan 31,Al-Mursalat 50,An-Naba 40,An-Naziat 46,Abasa 42,At-Takwir 29,Al-Infitar 19,Al-Mutaffifin 36,Al-Insyiqaq 25,Al-Buruj 22,At-Tariq 17,Al-Ala 19,Al-Gasyiyah 26,Al-Fajr 30,Al-Balad 20,Asy-Syams 15,Al-Lail 21,Ad-Duha 11,Asy-Syarh 8,At-Tin 8,Al-Alaq 19,Al-Qadr 5,Al-Bayyinah 8,Az-Zalzalah 8,Al-Adiyat 11,Al-Qariah 11,At-Takasur 8,Al-Asr 3,Al-Humazah 9,Al-Fil 5,Quraisy 4,Al-Maun 7,Al-Kausar 3,Al-Kafirun 6,An-Nasr 3,Al-Masad 5,Al-Ikhlas 4,Al-Falaq 5,An-Nas 6'.split(',').map((s,i)=>{const p=s.lastIndexOf(' ');return{n:i+1,nama:s.slice(0,p),ayat:+s.slice(p+1)}});
+const AYAT=SURAH.reduce((a,s)=>a+s.ayat,0);
+const DOA=[
+['Sebelum makan','اَللّٰهُمَّ بَارِكْ لَنَا فِيْمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ','Allahumma barik lana fima razaqtana wa qina adzaban nar.','Ya Allah, berkahilah rezeki yang Engkau berikan kepada kami dan lindungilah kami dari siksa neraka.'],
+['Sesudah makan','اَلْحَمْدُ لِلّٰهِ الَّذِيْ أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِيْنَ','Alhamdu lillahilladzi ath\'amana wa saqana wa ja\'alana muslimin.','Segala puji bagi Allah yang memberi kami makan dan minum serta menjadikan kami orang Islam.'],
+['Sebelum tidur','بِاسْمِكَ اللّٰهُمَّ أَمُوْتُ وَأَحْيَا','Bismikallahumma amutu wa ahya.','Dengan nama-Mu ya Allah, aku mati dan aku hidup.'],
+['Bangun tidur','اَلْحَمْدُ لِلّٰهِ الَّذِيْ أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُوْرُ','Alhamdu lillahilladzi ahyana ba\'da ma amatana wa ilaihin nusyur.','Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami, dan kepada-Nya kami dibangkitkan.'],
+['Masuk kamar mandi','اَللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ','Allahumma inni a\'udzu bika minal khubutsi wal khabaits.','Ya Allah, aku berlindung kepada-Mu dari setan laki-laki dan setan perempuan.'],
+['Keluar kamar mandi','غُفْرَانَكَ','Ghufranaka.','Aku memohon ampunan-Mu.'],
+['Keluar rumah','بِسْمِ اللّٰهِ تَوَكَّلْتُ عَلَى اللّٰهِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ','Bismillahi tawakkaltu \'alallah, la haula wa la quwwata illa billah.','Dengan nama Allah, aku bertawakal kepada Allah. Tiada daya dan kekuatan kecuali dengan pertolongan Allah.'],
+['Setelah wudhu','أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيْكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُوْلُهُ اَللّٰهُمَّ اجْعَلْنِيْ مِنَ التَّوَّابِيْنَ وَاجْعَلْنِيْ مِنَ الْمُتَطَهِّرِيْنَ','Asyhadu alla ilaha illallahu wahdahu la syarika lah, wa asyhadu anna Muhammadan \'abduhu wa rasuluh. Allahummaj\'alni minat tawwabina waj\'alni minal mutathahhirin.','Aku bersaksi tiada tuhan selain Allah Yang Maha Esa, tiada sekutu bagi-Nya, dan aku bersaksi bahwa Muhammad adalah hamba dan utusan-Nya. Ya Allah, jadikanlah aku termasuk orang yang bertobat dan orang yang menyucikan diri.'],
+['Masuk masjid atau musholla','اَللّٰهُمَّ افْتَحْ لِيْ أَبْوَابَ رَحْمَتِكَ','Allahummaftah li abwaba rahmatik.','Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu.'],
+['Keluar masjid atau musholla','اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ مِنْ فَضْلِكَ','Allahumma inni as\'aluka min fadhlik.','Ya Allah, aku memohon karunia-Mu.'],
+['Setelah adzan','اَللّٰهُمَّ رَبَّ هٰذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيْلَةَ وَالْفَضِيْلَةَ وَابْعَثْهُ مَقَامًا مَحْمُوْدًا الَّذِيْ وَعَدْتَهُ','Allahumma rabba hadzihid da\'watit tammah, wash shalatil qa\'imah, ati Muhammadanil wasilata wal fadhilah, wab\'atshu maqaman mahmudanilladzi wa\'adtah.','Ya Allah, Tuhan pemilik seruan yang sempurna ini dan shalat yang ditegakkan, berilah Nabi Muhammad wasilah dan keutamaan, dan bangkitkanlah beliau pada kedudukan terpuji yang telah Engkau janjikan.'],
+['Naik kendaraan','سُبْحَانَ الَّذِيْ سَخَّرَ لَنَا هٰذَا وَمَا كُنَّا لَهُ مُقْرِنِيْنَ وَإِنَّا إِلٰى رَبِّنَا لَمُنْقَلِبُوْنَ','Subhanalladzi sakhkhara lana hadza wa ma kunna lahu muqrinin, wa inna ila rabbina lamunqalibun.','Mahasuci Allah yang menundukkan kendaraan ini bagi kami, padahal sebelumnya kami tidak mampu menguasainya, dan sungguh kepada Tuhan kami, kami akan kembali.','QS Az-Zukhruf 13-14'],
+['Untuk kedua orang tua','رَبِّ اغْفِرْ لِيْ وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِيْ صَغِيْرًا','Rabbighfir li wa liwalidayya warhamhuma kama rabbayani shaghira.','Ya Tuhanku, ampunilah aku dan kedua orang tuaku, dan sayangilah keduanya sebagaimana mereka mendidikku di waktu kecil.'],
+['Kebaikan dunia akhirat','رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ','Rabbana atina fid dunya hasanah wa fil akhirati hasanah wa qina adzaban nar.','Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari siksa neraka.','QS Al-Baqarah 201'],
+['Memohon tambahan ilmu','رَبِّ زِدْنِيْ عِلْمًا','Rabbi zidni \'ilma.','Ya Tuhanku, tambahkanlah ilmu kepadaku.','QS Taha 114'],
+['Berbuka puasa','ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوْقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللّٰهُ','Dzahabazh zhama\'u wabtallatil \'uruqu wa tsabatal ajru insya Allah.','Telah hilang dahaga, telah basah urat-urat, dan telah tetap pahala, insya Allah.'],
+['Ketika turun hujan','اَللّٰهُمَّ صَيِّبًا نَافِعًا','Allahumma shayyiban nafi\'a.','Ya Allah, jadikanlah hujan ini hujan yang bermanfaat.'],
+['Menjenguk orang sakit','اَللّٰهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ اشْفِ أَنْتَ الشَّافِيْ لَا شِفَاءَ إِلَّا شِفَاؤُكَ شِفَاءً لَا يُغَادِرُ سَقَمًا','Allahumma rabban nas, adzhibil ba\'s, isyfi antasy syafi, la syifa\'a illa syifa\'uk, syifa\'an la yughadiru saqama.','Ya Allah, Tuhan manusia, hilangkanlah penyakit ini dan sembuhkanlah. Engkaulah Yang Maha Menyembuhkan, tiada kesembuhan selain kesembuhan dari-Mu, kesembuhan yang tidak meninggalkan penyakit.'],
+['Penutup majelis','سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا أَنْتَ أَسْتَغْفِرُكَ وَأَتُوْبُ إِلَيْكَ','Subhanakallahumma wa bihamdika asyhadu alla ilaha illa anta astaghfiruka wa atubu ilaik.','Mahasuci Engkau ya Allah, dan dengan memuji-Mu aku bersaksi bahwa tiada tuhan selain Engkau. Aku memohon ampun dan bertobat kepada-Mu.']
+].map(d=>({judul:d[0],arab:d[1],latin:d[2],arti:d[3],sumber:d[4]||''}));
+const IK={rumah:'M4 11 12 4l8 7v9H4zM10 20v-6h4v6',jam:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2',buku:'M12 6c-2-2-5-2-8-1v13c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1v13',kas:'M4 7h16v12H4zM4 7l3-3h10v3M15 13h2',menu:'M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z',imam:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c0-5 4-7 8-7s8 2 8 7',doa:'M9 21V11c0-2-3-2-3 0v5l-2-2M15 21V11c0-2 3-2 3 0v5l2-2M12 4v8',kal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',suara:'M4 12h16v8H4zM8 12l2-8h6l-1 8M8 16h8',foto:'M4 7h4l2-3h4l2 3h4v12H4zM12 10a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7',hati:'M12 20C5 15 3 11 4 8c1-4 6-4 8 0 2-4 7-4 8 0 1 3-1 7-8 12',atur:'M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6'};
+const ik=n=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+IK[n]+'"/></svg>';
+const NAV=[['beranda','Beranda','rumah'],['jadwal','Jadwal','jam'],['tadarus','Tadarus','buku'],['kas','Kas','kas'],['menu','Menu','menu']];
+const MENU=[['imam','Imam rawatib','imam'],['kalender','Kalender Islam','kal'],['doa','Doa harian','doa'],['infaq','Infaq','hati'],['dok','Dokumentasi','foto'],['pemilihan','Pemilihan ketua','suara'],['akun','Akun','imam']];
+
+/* ===== Alat bantu ===== */
+const $=i=>document.getElementById(i);
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const p2=n=>String(n).padStart(2,'0');
+const HTTPS='https:'+'/'+'/';
+/* Semua tanggal dihitung dalam WIB: objek Date yang bagian UTC-nya berisi waktu WIB. */
+const wib=()=>new Date(Date.now()+252e5);
+const iso=d=>d.toISOString().slice(0,10);
+const hr=s=>new Date(s+'T00:00:00Z');
+const plus=(d,n)=>new Date(+d+n*864e5);
+const tglP=s=>{const d=hr(s);return d.getUTCDate()+' '+BLN[d.getUTCMonth()]+' '+d.getUTCFullYear()};
+const tglH=s=>HARI[hr(s).getUTCDay()]+', '+tglP(s);
+let D=null,view='beranda',token='',filt={bln:'',hari:wib().getUTCDay(),jbl:iso(wib()).slice(0,7),kbl:iso(wib()).slice(0,7),cari:'',st:'semua'},sibuk=false;
+try{token=localStorage.getItem('dkm_token')||''}catch(e){}
+const boleh=(...p)=>!!D.saya&&p.includes(D.saya.peran);
+const urus=()=>boleh('pengurus','bendahara','admin');
+
+/* Waktu shalat: kriteria Kemenag (Subuh 20 derajat, Isya 18 derajat, Ashar Syafii), ihtiyat 2 menit. */
+const LAT=-6.4815,LNG=106.8325;
+const shalat=s=>{
+  const R=Math.PI/180,sn=x=>Math.sin(x*R),cs=x=>Math.cos(x*R),d=+hr(s)/864e5+2440587.5-2451545+(12-LNG/15)/24;
+  const g=357.529+.98560028*d,q=280.459+.98564736*d,L=q+1.915*sn(g)+.02*sn(2*g),e=23.439-36e-8*d;
+  const ra=Math.atan2(cs(e)*sn(L),cs(L))/R/15,dec=Math.asin(sn(e)*sn(L))/R;
+  let eq=q/15-ra;eq=eq-24*Math.round(eq/24);
+  const z=12+7-LNG/15-eq,T=a=>Math.acos((-sn(a)-sn(LAT)*sn(dec))/(cs(LAT)*cs(dec)))/R/15;
+  const as=-Math.atan(1/(1+Math.tan(Math.abs(LAT-dec)*R)))/R,k=n=>+(D?.atur['koreksi'+n]||0),m=(h,x)=>Math.ceil(h*60-1e-6)+x;
+  const o={Subuh:m(z-T(20),2)+k('Subuh'),Terbit:Math.floor((z-T(.833))*60)-2,Dzuhur:m(z,2)+k('Dzuhur'),Ashar:m(z+T(as),2)+k('Ashar'),Maghrib:m(z+T(.833),2)+k('Maghrib'),Isya:m(z+T(18),2)+k('Isya')};
+  o.Imsak=o.Subuh-10;return o};
+const jm=m=>p2(Math.floor(m/60))+':'+p2(m%60);
+
+const hijF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
+const hij=s=>{
+  const x=iso(plus(hr(s),+(D?.atur.koreksiHijriah||0)));
+  for(let i=AWAL.length-1;i>=0;i--)if(x>=AWAL[i][2]){const h=Math.round((hr(x)-hr(AWAL[i][2]))/864e5)+1;if(i<AWAL.length-1||h<=29)return{h,b:AWAL[i][1],t:AWAL[i][0]};break}
+  const p=Object.fromEntries(hijF.formatToParts(hr(x)).map(a=>[a.type,parseInt(a.value)]));return{h:p.day,b:p.month,t:p.year}};
+const hijT=s=>{const x=hij(s);return x.h+' '+HB[x.b-1]+' '+x.t+' H'};
+const acara=(dari,n)=>{
+  const o=[];for(let i=0;i<n;i++){const s=iso(plus(hr(dari),i)),x=hij(s);
+    ACARA.forEach(a=>{if(a[0]===x.b&&a[1]===x.h)o.push({tanggal:s,judul:a[2],libur:a[3],ket:hijT(s)})});
+    if(x.h===13&&x.b!==9&&x.b!==12)o.push({tanggal:s,judul:'Puasa Ayyamul Bidh (13-15)',ket:hijT(s)});
+    D.kegiatan.forEach(k=>{if(k.tanggal===s)o.push({...k,ket:[k.jam,k.tempat,k.keterangan].filter(Boolean).join(' · '),kita:1})})}
+  return o};
+const liA=a=>'<li><div class="dt num">'+hr(a.tanggal).getUTCDate()+'<small>'+BLN[hr(a.tanggal).getUTCMonth()].slice(0,3)+'</small></div><div><b>'+E(a.judul)+'</b><p class="mute small">'+HARI[hr(a.tanggal).getUTCDay()]+' · '+E(a.ket)+'</p></div>'+(a.libur?'<span class="tag h">Libur</span>':a.kita?'<span class="tag">Musholla</span>':'')+(a.kita&&urus()&&view==='kalender'?tb('kegiatanHapus',{id:a.id},'Hapus','x','Hapus kegiatan ini?'):'')+'</li>';
+const tb=(aksi,d,t,c='',tanya='')=>'<button class="b '+c+'" data-a="'+aksi+'" data-d="'+E(JSON.stringify(d))+'" data-q="'+E(tanya)+'">'+E(t)+'</button>';
+const go=(v,t,c='s')=>'<button class="b '+c+'" data-go="'+v+'">'+t+'</button>';
+const buka=(n,t,c='s',x='')=>'<button class="b '+c+'" data-dlg="'+n+'" data-x="'+E(x)+'">'+t+'</button>';
+const kosong=t=>'<p class="empty">'+t+'</p>';
+const saldo=()=>D.kas.reduce((a,k)=>a+(k.jenis==='masuk'?1:-1)*k.jumlah,0);
+const im=(h,w)=>D.imam.find(r=>+r.hari===h&&r.waktu===w)||{imam:'',muadzin:''};
+const kini=()=>{const w=wib(),t=iso(w),m=w.getUTCHours()*60+w.getUTCMinutes()+w.getUTCSeconds()/60,j=shalat(t);const n=WAKTU.find(x=>j[x]>m);return n?{t,m,n,sisa:j[n]-m,jam:j[n],j}:{t,m,n:'Subuh',sisa:1440-m+shalat(iso(plus(w,1))).Subuh,jam:shalat(iso(plus(w,1))).Subuh,besok:1,j}};
+const tad=()=>{const s=new Map(D.tadarus.map(t=>[t.surah,t])),sel=SURAH.filter(x=>s.get(x.n)?.status==='selesai');return{s,sel:sel.length,ay:sel.reduce((a,x)=>a+x.ayat,0)}};
+
+/* ===== Halaman ===== */
+const V={
+beranda(){const k=kini(),h=wib().getUTCDay(),t=tad(),ac=acara(k.t,75).slice(0,4);
+  return (D.atur.pengumuman?'<div class="info"><b>Pengumuman</b>\n'+E(D.atur.pengumuman)+'</div>':'')+
+  '<section><h2>Shalat hari ini</h2><div class="wk">'+WAKTU.map(w=>'<div class="'+(w===k.n&&!k.besok?'on':'')+'">'+w+'<b>'+jm(k.j[w])+'</b></div>').join('')+'</div><p class="mute small">Imsak '+jm(k.j.Imsak)+' · Terbit '+jm(k.j.Terbit)+' · wilayah Cibinong, Kab. Bogor</p></section>'+
+  '<div class="two"><section><h2>Imam '+HARI[h]+' ini</h2>'+(D.imam.some(r=>+r.hari===h&&r.imam)?'<ul class="l">'+WAKTU.map(w=>'<li><span class="mute" style="width:70px">'+w+'</span><b>'+E(im(h,w).imam||'Belum diisi')+'</b></li>').join('')+'</ul>':kosong('Jadwal imam hari ini belum diisi pengurus.'))+'<div>'+go('imam','Jadwal sepekan')+'</div></section>'+
+  '<section><h2>Agenda terdekat</h2><ul class="l">'+ac.map(liA).join('')+'</ul><div>'+go('kalender','Buka kalender')+'</div></section></div>'+
+  '<div class="two"><section class="cal2"><h3>Saldo kas musholla</h3><p class="saldo">'+rp(saldo())+'</p><div class="row">'+go('kas','Lihat laporan','')+go('infaq','Infaq','h')+'</div></section>'+
+  '<section class="cal2"><h3>Tadarus, khatam ke-'+E(D.atur.putaran||1)+'</h3><p><b style="font-size:24px">'+t.sel+'</b> dari 114 surat selesai</p><div class="prog"><i style="width:'+t.ay/AYAT*100+'%"></i></div><div>'+go('tadarus','Pilih surat','')+'</div></section></div>'+
+  '<section><h2>Semua layanan</h2>'+V.grid()+'</section>'},
+grid(){return '<div class="menu">'+MENU.concat(boleh('admin')?[['atur','Pengaturan','atur'],['warga','Kelola akun','imam']]:[]).map(m=>'<button data-go="'+m[0]+'">'+ik(m[2])+m[1]+'</button>').join('')+'</div>'},
+menu(){return '<h1>Menu</h1>'+V.grid()},
+jadwal(){const b=filt.jbl,a=hr(b+'-01'),n=new Date(Date.UTC(a.getUTCFullYear(),a.getUTCMonth()+1,0)).getUTCDate(),k=kini().t;let r='';
+  for(let i=0;i<n;i++){const s=iso(plus(a,i)),j=shalat(s);r+='<tr class="'+(s===k?'now':'')+'"><td>'+(i+1)+'</td>'+['Imsak',...WAKTU].map(w=>'<td>'+jm(j[w])+'</td>').join('')+'</tr>'}
+  return '<section><h1>Jadwal shalat</h1>'+geser('jbl',b)+'<div class="scroll"><table><thead><tr><th>Tgl</th><th>Imsak</th><th>Subuh</th><th>Dzuhur</th><th>Ashar</th><th>Maghrib</th><th>Isya</th></tr></thead><tbody>'+r+'</tbody></table></div><p class="mute small">Dihitung otomatis dengan kriteria Kemenag untuk Cibinong, sudah termasuk ihtiyat 2 menit. Bisa berbeda 1-2 menit dari jadwal resmi; pengurus dapat menyesuaikannya di Pengaturan.</p></section>'},
+imam(){const h=filt.hari;return '<section><h1>Imam rawatib</h1><div class="chips">'+HARI.map((x,i)=>'<button data-hari="'+i+'" aria-pressed="'+(i===h)+'">'+x+'</button>').join('')+'</div><table><thead><tr><th>Waktu</th><th>Imam</th><th>Muadzin</th></tr></thead><tbody>'+WAKTU.map(w=>'<tr><td>'+w+'</td><td><b>'+E(im(h,w).imam||'-')+'</b></td><td>'+E(im(h,w).muadzin||'-')+'</td></tr>').join('')+'</tbody></table>'+(urus()?'<div>'+buka('imam','Ubah jadwal '+HARI[h],'')+'</div>':'')+'<p class="mute small">Jadwal berulang setiap pekan.</p></section>'},
+doa(){const q=filt.cari.toLowerCase(),a=[...DOA,...D.doa].filter(d=>(d.judul+d.arti+d.latin).toLowerCase().includes(q));
+  return '<section><h1>Doa harian</h1><input id="cari" type="search" placeholder="Cari doa, misalnya makan" aria-label="Cari doa" value="'+E(filt.cari)+'">'+(urus()?'<div>'+buka('doa','Tambah doa')+'</div>':'')+'<div>'+(a.map(d=>'<details><summary>'+E(d.judul)+'</summary><div><p class="ar" lang="ar">'+E(d.arab)+'</p>'+(d.latin?'<p><i>'+E(d.latin)+'</i></p>':'')+'<p>'+E(d.arti)+'</p>'+(d.sumber?'<p class="mute small">'+E(d.sumber)+'</p>':'')+(d.id&&urus()?'<div>'+tb('doaHapus',{id:d.id},'Hapus','x','Hapus doa ini?')+'</div>':'')+'</div></details>').join('')||kosong('Doa tidak ditemukan.'))+'</div></section>'},
+kas(){const bl=[...new Set(D.kas.map(k=>k.tanggal.slice(0,7)))].sort().reverse(),b=filt.bln&&bl.includes(filt.bln)?filt.bln:bl[0]||'';filt.bln=b;
+  const nb=x=>BLN[+x.slice(5)-1]+' '+x.slice(0,4),jml=(x,j)=>D.kas.filter(k=>k.tanggal.startsWith(x)&&k.jenis===j).reduce((a,k)=>a+k.jumlah,0);
+  const isi=D.kas.filter(k=>k.tanggal.startsWith(b)).sort((a,c)=>c.tanggal.localeCompare(a.tanggal)),ts=bl.slice(0,6).reverse(),mx=Math.max(1,...ts.flatMap(x=>[jml(x,'masuk'),jml(x,'keluar')]));
+  return '<section><h1>Kas musholla</h1><div><p class="mute">Saldo saat ini</p><p class="saldo">'+rp(saldo())+'</p></div>'+(boleh('bendahara','admin')?'<div>'+buka('kas','Catat transaksi','')+'</div>':'')+'</section>'+
+  (!b?kosong('Belum ada transaksi yang dicatat bendahara.'):
+  '<div class="two"><section><div class="row sp"><h2>'+nb(b)+'</h2><select id="bln" aria-label="Pilih bulan" style="width:auto">'+bl.map(x=>'<option value="'+x+'"'+(x===b?' selected':'')+'>'+nb(x)+'</option>').join('')+'</select></div><p>Masuk <b>'+rp(jml(b,'masuk'))+'</b> · Keluar <b>'+rp(jml(b,'keluar'))+'</b></p><ul class="l">'+isi.map(k=>'<li><div class="dt num">'+hr(k.tanggal).getUTCDate()+'</div><div><b>'+E(k.kategori)+'</b><p class="mute small">'+E(k.keterangan)+'</p></div><b class="num" style="color:var(--'+(k.jenis==='masuk'?'main':'hot')+')">'+(k.jenis==='masuk'?'+':'-')+rp(k.jumlah)+'</b>'+(boleh('bendahara','admin')?tb('kasBatal',{id:k.id},'Batal','x','Batalkan transaksi ini? Jejaknya tetap tersimpan di spreadsheet.'):'')+'</li>').join('')+'</ul><div><button class="b s" data-wa="'+b+'">Salin laporan untuk WhatsApp</button></div></section>'+
+  '<section><h2>Enam bulan terakhir</h2>'+ts.map(x=>'<div class="bar"><span>'+BLN[+x.slice(5)-1].slice(0,3)+'</span><div>'+['masuk','keluar'].map(j=>'<div class="w"><i class="'+(j==='keluar'?'k':'')+'" style="width:'+jml(x,j)/mx*100+'%"></i><span class="num">'+rp(jml(x,j)).slice(2)+'</span></div>').join('')+'</div></div>').join('')+'<p class="small"><span style="color:var(--main)">■</span> Masuk &nbsp; <span style="color:var(--hot)">■</span> Keluar</p></section></div>')},
+kalender(){const b=filt.kbl,a=hr(b+'-01'),n=new Date(Date.UTC(a.getUTCFullYear(),a.getUTCMonth()+1,0)).getUTCDate(),ev=acara(b+'-01',n),k=iso(wib());
+  const h1=hij(b+'-01'),h2=hij(iso(plus(a,n-1)));let c=HARI.map(x=>'<b class="d">'+(x==='Ahad'?'Ahd':x.slice(0,3))+'</b>').join('')+'<span></span>'.repeat(a.getUTCDay());
+  for(let i=0;i<n;i++){const s=iso(plus(a,i)),e=ev.filter(x=>x.tanggal===s);c+='<div class="'+(e.length?'ev ':'')+(s===k?'hi ':'')+(e.some(x=>x.libur)?'lb':'')+'">'+(i+1)+'<small>'+hij(s).h+'</small></div>'}
+  return '<section><h1>Kalender Islam</h1>'+geser('kbl',b)+'<p class="mute">'+HB[h1.b-1]+(h1.b!==h2.b?' - '+HB[h2.b-1]:'')+' '+h2.t+' H</p></section><div class="two"><section><div class="cal">'+c+'</div></section><section><div class="row sp"><h2>Acara bulan ini</h2>'+(urus()?buka('kegiatan','Tambah kegiatan',''):'')+'</div>'+(ev.length?'<ul class="l">'+ev.map(liA).join('')+'</ul>':kosong('Tidak ada acara bulan ini.'))+'</section></div><p class="mute small">Hari besar 2027 mengikuti SKB 3 Menteri. Awal Ramadhan, Idul Fitri, dan Idul Adha tetap menunggu Keputusan Menteri Agama. Tanggal Hijriah berganti saat Maghrib.</p>'},
+infaq(){const a=D.atur,ada=a.infaqTautan||a.infaqRekening||a.qris;
+  return '<section><h1>Infaq musholla</h1><p>Infaq dipakai untuk operasional dan kegiatan musholla. Pemakaiannya bisa dilihat di laporan kas.</p>'+(ada?'<div class="two">'+
+  (a.qris?'<div class="cal2"><h3>Scan QRIS</h3><img alt="Kode QRIS infaq musholla" src="'+foto(a.qris)+'" style="max-width:300px;width:100%;border-radius:10px"></div>':'')+
+  (a.infaqRekening?'<div class="cal2"><h3>Transfer bank</h3><p>'+E(a.infaqBank)+'</p><p class="saldo" style="font-size:27px;overflow-wrap:anywhere">'+E(a.infaqRekening)+'</p><p>a.n. '+E(a.infaqAtasNama)+'</p><div><button class="b" data-copy="'+E(a.infaqRekening)+'">Salin nomor</button></div></div>':'')+
+  (a.infaqTautan?'<div class="cal2"><h3>Infaq online</h3><p class="mute">Dibuka di halaman baru.</p><div><a class="b h" target="_blank" rel="noopener" href="'+E(a.infaqTautan)+'">Buka link infaq</a></div></div>':'')+'</div>':kosong('Rekening atau link infaq belum diisi. Admin dapat mengisinya di Pengaturan.'))+(a.infaqKontak?'<p>Konfirmasi infaq: <b>'+E(a.infaqKontak)+'</b></p>':'')+(boleh('admin')?'<div class="row">'+go('atur','Ubah data infaq')+buka('qris','Unggah QRIS')+'</div>':'')+'</section>'},
+dok(){const a=[...D.dok].sort((x,y)=>y.tanggal.localeCompare(x.tanggal));
+  return '<section><h1>Dokumentasi kegiatan</h1>'+(urus()?'<div>'+buka('dok','Unggah dokumentasi','')+'</div>':'')+'</section>'+(a.map(x=>'<section><div><h2>'+E(x.judul)+'</h2><p class="mute small">'+tglH(x.tanggal)+'</p></div>'+(x.foto.length?'<div class="gal" tabindex="0" aria-label="Foto '+E(x.judul)+'">'+x.foto.map((f,i)=>'<img loading="lazy" alt="Foto '+(i+1)+', '+E(x.judul)+'" src="'+foto(f)+'">').join('')+'</div>':'')+(x.keterangan?'<p>'+E(x.keterangan)+'</p>':'')+'<div class="row">'+(x.tautan?'<a class="b s" target="_blank" rel="noopener" href="'+E(x.tautan)+'">Lihat video</a>':'')+(urus()?tb('dokHapus',{id:x.id},'Hapus','x','Hapus dokumentasi ini?'):'')+'</div></section>').join('')||kosong('Belum ada dokumentasi kegiatan.'))},
+tadarus(){const t=tad(),st=filt.st,ls=SURAH.filter(x=>{const r=t.s.get(x.n);return st==='semua'||(st==='kosong'&&!r)||(st==='dibaca'&&r?.status==='dibaca')||(st==='selesai'&&r?.status==='selesai')||(st==='saya'&&r?.saya)});
+  return '<section><h1>Tadarus bersama</h1><div class="row sp"><p>Khatam ke-<b>'+E(D.atur.putaran||1)+'</b> · <b>'+t.sel+'</b> dari 114 surat</p><p class="mute">'+(t.ay/AYAT*100).toFixed(1).replace('.',',')+'% ayat</p></div><div class="prog"><i style="width:'+t.ay/AYAT*100+'%"></i></div>'+(D.saya?'':'<div class="row"><span>Masuk dulu untuk memilih surat.</span>'+go('akun','Masuk atau daftar','')+'</div>')+
+  '<div class="chips">'+[['semua','Semua'],['kosong','Belum dipilih'],['dibaca','Sedang dibaca'],['selesai','Selesai'],...(D.saya?[['saya','Pilihan saya']]:[])].map(c=>'<button data-st="'+c[0]+'" aria-pressed="'+(c[0]===st)+'">'+c[1]+'</button>').join('')+'</div></section><div class="sr">'+
+  (ls.map(x=>{const r=t.s.get(x.n),hak=r&&(r.saya||urus());return '<div class="'+(r?.status==='selesai'?'done':'')+'"><span class="no num">'+x.n+'</span><div><b>'+x.nama+'</b><p class="mute small">'+x.ayat+' ayat'+(r?' · '+(r.status==='selesai'?'Selesai':'Sedang dibaca')+(r.nama?', '+E(r.saya?'Anda':r.nama):''):'')+'</p><a class="small" style="color:var(--main)" target="_blank" rel="noopener" href="'+HTTPS+'quran.com/id/'+x.n+'">Baca</a></div><div>'+
+  (!r?(D.saya?tb('tadarusAmbil',{surah:x.n},'Pilih'):''):hak?(r.status==='selesai'?tb('tadarusSelesai',{surah:x.n,batal:1},'Batal','s','Tandai surat ini belum selesai?'):tb('tadarusSelesai',{surah:x.n},'Selesai')+'<br>'+tb('tadarusLepas',{surah:x.n},'Lepas','x','Lepas surat ini supaya bisa dipilih orang lain?')):'')+'</div></div>'}).join('')||kosong('Tidak ada surat di pilihan ini.'))+'</div>'+
+  (urus()?'<div>'+tb('tadarusBaru',{},'Mulai khatam baru',t.sel===114?'':'s',t.sel===114?'Mulai khatam baru?':'Khatam ini belum selesai ('+t.sel+' dari 114 surat). Tetap mulai yang baru?')+'</div>':'')},
+pemilihan(){const p=D.pemilihan,tot=p.kandidat.reduce((a,k)=>a+(k.suara||0),0),ad=boleh('admin'),ur=p.status==='selesai'?[...p.kandidat].sort((a,b)=>b.suara-a.suara):p.kandidat;
+  return '<section><h1>'+E(p.judul)+'</h1><p>'+({belum:'Pemungutan suara belum dibuka.',buka:'Pemungutan suara sedang berlangsung. Suara masuk: '+p.masuk+(p.hak?' dari '+p.hak+' akun aktif':'')+'.'+(p.tutup?' Ditutup otomatis '+tglH(p.tutup.slice(0,10))+' pukul '+p.tutup.slice(11).replace(':','.')+' WIB.':''),tutup:'Pemungutan suara sudah ditutup. Suara masuk: '+p.masuk+'. Hasil tampil setelah diumumkan pengurus.',selesai:'Hasil akhir pemilihan. Total '+tot+' suara.'})[p.status]+'</p>'+
+  (p.status==='buka'?(!D.saya?'<div>'+go('akun','Masuk untuk memilih','')+'</div>':p.sudah?'<div class="info">Anda sudah memberikan suara. Hasil tampil setelah diumumkan pengurus.</div>':''):'')+'</section>'+
+  (ur.length?'<div class="two">'+ur.map(k=>'<section class="cal2"><h2>'+E(k.nama)+'</h2>'+(k.visi?'<p style="white-space:pre-line">'+E(k.visi)+'</p>':'')+(p.status==='selesai'?'<div class="prog" style="background:var(--bg)"><i style="width:'+(tot?k.suara/tot*100:0)+'%"></i></div><p><b>'+k.suara+' suara</b> ('+(tot?(k.suara/tot*100).toFixed(1).replace('.',','):0)+'%)</p>':'')+(p.status==='buka'&&D.saya&&!p.sudah?'<div>'+tb('pilih',{id:k.id},'Pilih calon ini','','Pilih '+k.nama+'? Suara tidak bisa diubah setelah dikirim.')+'</div>':'')+(ad&&p.status==='belum'?'<div>'+tb('kandidatHapus',{id:k.id},'Hapus','x','Hapus calon ini?')+'</div>':'')+'</section>').join('')+'</div>':kosong('Belum ada calon yang didaftarkan.'))+
+  (ad?'<div class="row">'+(p.status==='belum'?buka('kandidat','Tambah calon')+buka('mulai','Buka pemungutan suara',''):p.status==='buka'?'':p.status==='tutup'?tb('pemilihanStatus',{ke:'selesai'},'Umumkan hasil','h','Umumkan hasil sekarang? Hasil langsung terlihat oleh semua orang.'):tb('pemilihanStatus',{ke:'belum'},'Siapkan pemilihan baru','s','Kosongkan calon dan suara untuk pemilihan baru? Hasil lama tersimpan di arsip spreadsheet.'))+'</div>':'')+
+  '<p class="mute small">Satu akun satu suara. Aplikasi mencatat siapa yang sudah memilih, tetapi tidak mencatat pilihannya.</p>'},
+akun(){const s=D.saya;return s?'<section><h1>'+E(s.nama)+'</h1><p>Blok '+E(s.blok)+' · @'+E(s.username)+' · <span class="tag">'+E(s.peran)+'</span></p><div class="row">'+buka('sandi','Ganti kata sandi')+tb('keluar',{},'Keluar','s')+'</div></section>':
+  '<div class="two"><section><h1>Masuk</h1><form data-f="masuk"><label>Nama pengguna<input id="mU" name="username" autocomplete="username" autocapitalize="none" required></label><label>Kata sandi<input id="mS" name="sandi" type="password" autocomplete="current-password" required></label><button class="b">Masuk</button></form><p class="mute small">Lupa kata sandi? Minta pengurus membuatkan sandi sementara.</p></section>'+
+  '<section><h2>Belum punya akun?</h2><form data-f="daftar"><label>Nama lengkap<input id="dN" name="nama" autocomplete="name" required maxlength="60"></label><label>Blok rumah<input id="dB" name="blok" required maxlength="20" placeholder="Misalnya AB 1"></label><label>Nama pengguna<input id="dU" name="username" autocapitalize="none" autocomplete="off" required pattern="[A-Za-z0-9._]{4,20}" title="4-20 karakter: huruf, angka, titik"></label><label>Kata sandi (minimal 8 karakter)<input id="dS" name="sandi" type="password" autocomplete="new-password" required minlength="8"></label><button class="b s">Daftar</button></form></section></div>'},
+atur(){if(!boleh('admin'))return V.akun();const a=D.atur,i=(k,l,x='')=>'<label>'+l+'<input id="a-'+k+'" name="'+k+'" value="'+E(a[k])+'" '+x+'></label>';
+  return '<section><h1>Pengaturan</h1><form data-f="aturSimpan"><h2>Umum</h2>'+i('nama','Nama musholla','required')+i('alamat','Alamat')+'<label>Pengumuman di beranda<textarea id="a-peng" name="pengumuman">'+E(a.pengumuman)+'</textarea></label><h2>Infaq</h2>'+i('infaqTautan','Link infaq online','type="url" placeholder="https:&#47;&#47;"')+i('infaqBank','Nama bank')+i('infaqRekening','Nomor rekening','inputmode="numeric"')+i('infaqAtasNama','Atas nama')+i('infaqKontak','Kontak konfirmasi')+'<h2>Koreksi jadwal shalat (menit)</h2><p class="mute small">Isi misalnya 1 atau -1 bila berbeda dari jadwal resmi Kemenag.</p><div class="row" style="align-items:end">'+WAKTU.map(w=>'<div style="flex:1 1 90px">'+i('koreksi'+w,w,'type="number" min="-30" max="30"')+'</div>').join('')+'</div>'+i('koreksiHijriah','Koreksi tanggal Hijriah (hari)','type="number" min="-2" max="2"')+'<button class="b">Simpan pengaturan</button></form></section>'},
+warga(){if(!D.pengguna)return V.akun();const u=[...D.pengguna].sort((a,b)=>(b.status==='menunggu')-(a.status==='menunggu')||a.nama.localeCompare(b.nama));
+  return '<section><h1>Kelola akun</h1><p>Setujui hanya warga yang Anda kenal. Setiap akun aktif punya satu suara di pemilihan ketua.</p><ul class="l">'+u.map(x=>'<li style="flex-wrap:wrap"><span class="tag '+(x.status==='menunggu'?'h':'')+'">'+E(x.status)+'</span><div style="flex:1 1 160px"><b>'+E(x.nama)+'</b><p class="mute small">Blok '+E(x.blok)+' · @'+E(x.username)+' · '+E(x.peran)+'</p></div>'+(x.id===D.saya.id?'':'<div class="row">'+(x.status!=='aktif'?tb('penggunaUbah',{id:x.id,status:'aktif'},x.status==='menunggu'?'Setujui':'Aktifkan',''):'')+(x.status!=='nonaktif'?tb('penggunaUbah',{id:x.id,status:'nonaktif'},x.status==='menunggu'?'Tolak':'Nonaktifkan','x','Nonaktifkan akun '+x.nama+'?'):'')+(x.status==='aktif'?buka('peran','Peran','s',x.id)+tb('penggunaSandi',{id:x.id},'Sandi baru','s','Buat sandi sementara untuk '+x.nama+'?'):'')+'</div>')+'</li>').join('')+'</ul></section>'}
+};
+const foto=f=>f.startsWith('data:')?E(f):HTTPS+'drive.google.com/thumbnail?id='+encodeURIComponent(f)+'&sz=w1000';
+const geser=(k,b)=>'<div class="row"><button class="b s" data-gs="'+k+'" data-n="-1" aria-label="Bulan sebelumnya">‹</button><b style="min-width:150px;text-align:center">'+BLN[+b.slice(5)-1]+' '+b.slice(0,4)+'</b><button class="b s" data-gs="'+k+'" data-n="1" aria-label="Bulan berikutnya">›</button></div>';
+
+/* ===== Isian (dialog) ===== */
+const tgl=()=>'<label>Tanggal<input id="f-tgl" type="date" name="tanggal" required value="'+iso(wib())+'"></label>';
+const F=(n,l,x='')=>'<label>'+l+'<input id="f-'+n+'" name="'+n+'" '+x+'></label>',A=(n,l,x='')=>'<label>'+l+'<textarea id="f-'+n+'" name="'+n+'" '+x+'></textarea></label>';
+const DLG={
+kas:()=>['Catat transaksi','kasTambah',tgl()+'<label>Jenis<select id="f-jenis" name="jenis"><option value="masuk">Uang masuk</option><option value="keluar">Uang keluar</option></select></label>'+F('kategori','Kategori','required list="kat" maxlength="40"')+'<datalist id="kat"><option>Infaq kotak amal<option>Infaq transfer<option>Listrik dan air<option>Kebersihan<option>Perawatan<option>Kegiatan</datalist>'+F('jumlah','Jumlah (Rp)','required inputmode="numeric" data-rp')+F('keterangan','Keterangan','maxlength="200"')+'<p class="mute small">Laporan ini terbuka untuk umum. Tulis donatur sebagai "Hamba Allah" kecuali ia mengizinkan namanya dicantumkan.</p>'],
+kegiatan:()=>['Tambah kegiatan','kegiatanTambah',F('judul','Nama kegiatan','required maxlength="100"')+tgl()+F('jam','Jam','placeholder="Misalnya bada Isya"')+F('tempat','Tempat')+A('keterangan','Keterangan')],
+doa:()=>['Tambah doa','doaTambah',F('judul','Judul','required')+A('arab','Teks Arab','required dir="rtl" class="ar" style="font-size:22px"')+A('latin','Latin')+A('arti','Arti','required')+F('sumber','Sumber')],
+dok:()=>['Unggah dokumentasi','dokTambah',F('judul','Nama kegiatan','required maxlength="100"')+tgl()+'<label>Foto (maksimal 8)<input id="f-foto" type="file" accept="image/*" multiple data-foto="8"></label>'+F('tautan','Link video (opsional)','type="url"')+A('keterangan','Keterangan')+'<p class="mute small">Foto dapat dilihat siapa pun yang membuka aplikasi ini.</p>'],
+qris:()=>['Unggah QRIS','qrisSimpan','<label>Gambar QRIS<input id="f-foto" type="file" accept="image/*" data-foto="1" required></label>'],
+kandidat:()=>['Tambah calon ketua','kandidatTambah',F('nama','Nama calon','required maxlength="60"')+A('visi','Visi dan program','maxlength="800"')],
+mulai:()=>['Buka pemungutan suara','pemilihanStatus','<input type="hidden" name="ke" value="buka">'+F('judul','Judul pemilihan','required value="Pemilihan Ketua DKM"')+F('tutup','Ditutup otomatis pada (WIB)','type="datetime-local" required value="2027-01-09T23:59"')+'<p>Calon dan waktu penutupan tidak bisa diubah lagi setelah pemungutan suara dibuka.</p>'],
+sandi:()=>['Ganti kata sandi','gantiSandi',F('lama','Kata sandi lama','type="password" required autocomplete="current-password"')+F('baru','Kata sandi baru (minimal 8)','type="password" required minlength="8" autocomplete="new-password"')],
+imam:()=>['Imam hari '+HARI[filt.hari],'imamSimpan','<input type="hidden" name="hari" value="'+filt.hari+'">'+WAKTU.map(w=>'<div class="row" style="align-items:end;flex-wrap:nowrap">'+F('imam'+w,w+': imam','value="'+E(im(filt.hari,w).imam)+'"')+F('muadzin'+w,'Muadzin','value="'+E(im(filt.hari,w).muadzin)+'"')+'</div>').join('')],
+peran:x=>{const u=D.pengguna.find(p=>p.id===x);return['Peran '+E(u.nama),'penggunaUbah','<input type="hidden" name="id" value="'+E(x)+'"><label>Peran<select id="f-peran" name="peran">'+[['warga','Warga: tadarus dan memilih'],['pengurus','Pengurus: imam, kegiatan, doa, dokumentasi'],['bendahara','Bendahara: seperti pengurus, ditambah kas'],['admin','Admin: semua']].map(p=>'<option value="'+p[0]+'"'+(p[0]===u.peran?' selected':'')+'>'+p[1]+'</option>').join('')+'</select></label>']}
+};
+const dlg=$('dlg');
+const bukaDlg=(n,x)=>{const[j,f,i]=DLG[n](x);dlg.innerHTML='<form data-f="'+f+'"><h2>'+j+'</h2>'+i+'<div class="row"><button class="b">Simpan</button><button type="button" class="b s" data-tutup>Tutup</button></div></form>';dlg.showModal()};
+let jawab=null;
+const tanya=t=>new Promise(r=>{jawab=r;dlg.innerHTML='<div style="display:grid;gap:18px"><p style="font-size:18px">'+E(t)+'</p><div class="row"><button class="b" data-ya>Ya, lanjutkan</button><button class="b s" data-tutup>Tidak</button></div></div>';dlg.showModal()});
+dlg.addEventListener('close',()=>{jawab?.(false);jawab=null});
+let tw;const toast=t=>{const o=$('toast');o.textContent=t;o.hidden=false;clearTimeout(tw);tw=setTimeout(()=>o.hidden=true,/andi sementara/.test(t)?30000:4500)};
+
+/* ===== Hubungan ke server ===== */
+const API=HTTPS+'script.google.com/macros/s/AKfycbzWAAJuh52vuuMaFERhvlbLEEdlc-J7wyHY6XvDD0Xj68YNeCmzziTWVO61K4Io-8vCDg/exec';
+const kirim=(aksi,d)=>!window.google?.script?fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify({aksi,token,data:JSON.stringify(d||{})})}).then(r=>r.json()):new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no).api(aksi,token,JSON.stringify(d||{})));
+const jalan=async(aksi,d)=>{
+  if(sibuk)return false;sibuk=true;document.querySelectorAll('[data-a],form .b').forEach(b=>b.disabled=true);
+  try{const r=await kirim(aksi,d);
+    if(!r.ok){if(r.habis){token='';if(D)D.saya=null;view='akun';dlg.close();gambar()}toast(r.pesan);return false}
+    D=r.data;token=r.token||'';try{token?localStorage.setItem('dkm_token',token):localStorage.removeItem('dkm_token')}catch(e){}
+    if(r.pesan)toast(r.pesan);return true
+  }catch(e){toast('Tidak tersambung. Periksa internet lalu coba lagi.');return false}
+  finally{sibuk=false;document.querySelectorAll('[data-a],form .b').forEach(b=>b.disabled=false)}};
+const kecil=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const s=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8))};i.onerror=()=>{URL.revokeObjectURL(u);no(new Error('foto'))};i.src=u});
+
+const LANGIT={Subuh:['#12324f','#e08a6a'],Dzuhur:['#1c7f9c','#9fd6d6'],Ashar:['#176f8e','#f0c79a'],Maghrib:['#b4532f','#f2ae72'],Isya:['#0a2a3c','#1f5a68']};
+const detak=()=>{if(!D)return;const k=kini(),s=Math.max(0,Math.floor(k.sisa*60)),m=k.m,j=k.j;
+  $('tgl').textContent=tglH(k.t)+' · '+hijT(k.t);$('lanjut').textContent=k.n+' '+jm(k.jam);
+  $('mundur').textContent=(k.besok?'besok, ':'')+(s>=3600?Math.floor(s/3600)+' jam ':'')+Math.floor(s%3600/60)+' menit '+p2(s%60)+' detik lagi';
+  const f=m<j.Subuh-25?'Isya':m<j.Terbit+25?'Subuh':m<j.Ashar-20?'Dzuhur':m<j.Maghrib-35?'Ashar':m<j.Isya-15?'Maghrib':'Isya';
+  if(detak.f!==f){detak.f=f;const h=$('hero');h.style.setProperty('--a',LANGIT[f][0]);h.style.setProperty('--b',LANGIT[f][1]);
+    const mlm=f==='Isya'||f==='Subuh';$('jendela').setAttribute('fill',mlm||f==='Maghrib'?'#ffcf8f':'#5d9ba3');
+    $('langit').innerHTML=mlm?'<g fill="#fff">'+[[90,60],[170,120],[300,50],[470,84],[620,48],[720,110],[250,170],[690,190]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.800"/>').join('')+'</g>':'<circle cx="'+(f==='Dzuhur'?660:f==='Ashar'?690:200)+'" cy="'+(f==='Dzuhur'?100:f==='Ashar'?170:262)+'" r="36" fill="#ffe6b8"/>'}};
+const gambar=()=>{$('nm').textContent=D.atur.nama||'Musholla Al Muhajirin';$('ak').textContent=D.saya?D.saya.nama.split(' ')[0]:'Masuk';
+  $('hero').classList.toggle('mini',view!=='beranda');
+  $('nav').innerHTML=NAV.map(n=>'<button data-go="'+n[0]+'"'+(n[0]===view||(n[0]==='menu'&&!NAV.some(x=>x[0]===view))?' aria-current="page"':'')+'>'+ik(n[2])+n[1]+'</button>').join('');
+  $('v').innerHTML=V[view]();const c=document.querySelector('.chips [aria-pressed=true]');if(c)c.parentNode.scrollLeft=c.offsetLeft-c.parentNode.offsetLeft-60;detak()};
+const salin=async t=>{try{await navigator.clipboard.writeText(t);toast('Tersalin.')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();toast(ok?'Tersalin.':'Browser menolak menyalin.')}};
+const waT=b=>{const x=D.kas.filter(k=>k.tanggal.startsWith(b)).sort((a,c)=>a.tanggal.localeCompare(c.tanggal)),s=j=>x.filter(k=>k.jenis===j).reduce((a,k)=>a+k.jumlah,0),ak=D.kas.filter(k=>k.tanggal.slice(0,7)<=b).reduce((a,k)=>a+(k.jenis==='masuk'?1:-1)*k.jumlah,0),m=s('masuk'),k=s('keluar'),l=j=>x.filter(i=>i.jenis===j).map(i=>'- '+i.tanggal.slice(8)+' '+i.kategori+(i.keterangan?' ('+i.keterangan+')':'')+': '+rp(i.jumlah)).join('\n')||'- tidak ada';
+  return '*Laporan Kas '+D.atur.nama+'*\n'+BLN[+b.slice(5)-1]+' '+b.slice(0,4)+'\n\nSaldo awal: '+rp(ak-m+k)+'\n\n*Masuk: '+rp(m)+'*\n'+l('masuk')+'\n\n*Keluar: '+rp(k)+'*\n'+l('keluar')+'\n\n*Saldo akhir: '+rp(ak)+'*'};
+
+document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.go){if(!D)return;view=d.go;gambar();scrollTo(0,0)}
+  else if(d.dlg)bukaDlg(d.dlg,d.x);
+  else if('ya' in d){const j=jawab;jawab=null;dlg.close();j?.(true)}
+  else if('tutup' in d)dlg.close();
+  else if(d.a){if(d.q&&!await tanya(d.q))return;if(await jalan(d.a,JSON.parse(d.d)))gambar()}
+  else if(d.hari){filt.hari=+d.hari;gambar()}
+  else if(d.st){filt.st=d.st;gambar()}
+  else if(d.gs){const[a,b]=filt[d.gs].split('-').map(Number);filt[d.gs]=iso(new Date(Date.UTC(a,b-1+ +d.n,1))).slice(0,7);gambar()}
+  else if(d.copy)salin(d.copy);
+  else if(d.wa)salin(waT(d.wa))});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;if(!f.dataset.f||sibuk)return;const d=Object.fromEntries([...new FormData(f)].filter(x=>typeof x[1]==='string'));
+  const i=f.querySelector('[data-foto]');
+  if(i){const n=+i.dataset.foto;if(i.files.length>n)return toast('Maksimal '+n+' foto.');toast('Menyiapkan foto...');try{d.foto=[];for(const x of i.files)d.foto.push(await kecil(x))}catch(x){return toast('Ada foto yang tidak terbaca. Gunakan JPG atau PNG.')}}
+  if(await jalan(f.dataset.f,d)){dlg.close();if(f.dataset.f==='masuk')view='beranda';gambar()}});
+document.addEventListener('change',e=>{if(e.target.id==='bln'){filt.bln=e.target.value;gambar()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='cari'){filt.cari=t.value;gambar();const c=$('cari');c.focus();c.setSelectionRange(c.value.length,c.value.length)}
+  if('rp' in t.dataset){const n=t.value.replace(/\D/g,'');t.value=n?(+n).toLocaleString('id-ID'):''}});
+setInterval(detak,1000);
+const mulai=async()=>{if(await jalan('awal'))gambar();else{$('v').innerHTML='<section><p>Data belum bisa dimuat.</p><div><button class="b" id="ulang">Coba lagi</button></div></section>';$('ulang').onclick=mulai}};
+mulai();
+if(window.__uji)window.__uji({shalat,hij,jm,acara,SURAH,AYAT,waT,get D(){return D}});
+}
+</script>
+</body>
+</html>
