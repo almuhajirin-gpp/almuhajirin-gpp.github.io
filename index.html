@@ -314,8 +314,9 @@ const salin=async t=>{try{await navigator.clipboard.writeText(t);toast('Tersalin
 const waT=b=>{const x=D.kas.filter(k=>k.tanggal.startsWith(b)).sort((a,c)=>a.tanggal.localeCompare(c.tanggal)),s=j=>x.filter(k=>k.jenis===j).reduce((a,k)=>a+k.jumlah,0),ak=D.kas.filter(k=>k.tanggal.slice(0,7)<=b).reduce((a,k)=>a+(k.jenis==='masuk'?1:-1)*k.jumlah,0),m=s('masuk'),k=s('keluar'),l=j=>x.filter(i=>i.jenis===j).map(i=>'- '+i.tanggal.slice(8)+' '+i.kategori+(i.keterangan?' ('+i.keterangan+')':'')+': '+rp(i.jumlah)).join('\n')||'- tidak ada';
   return '*Laporan Kas '+D.atur.nama+'*\n'+BLN[+b.slice(5)-1]+' '+b.slice(0,4)+'\n\nSaldo awal: '+rp(ak-m+k)+'\n\n*Masuk: '+rp(m)+'*\n'+l('masuk')+'\n\n*Keluar: '+rp(k)+'*\n'+l('keluar')+'\n\n*Saldo akhir: '+rp(ak)+'*'};
 
+const jejak=(v,baru)=>{try{history[baru?'pushState':'replaceState']({v},'')}catch(e){}};
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
-  if(d.go){if(!D)return;view=d.go;gambar();scrollTo(0,0)}
+  if(d.go){if(!D)return;if(d.go!==view)jejak(d.go,1);view=d.go;gambar();scrollTo(0,0)}
   else if(d.dlg)bukaDlg(d.dlg,d.x);
   else if('ya' in d){const j=jawab;jawab=null;dlg.close();j?.(true)}
   else if('tutup' in d)dlg.close();
@@ -328,10 +329,12 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;if(!f.dataset.f||sibuk)return;const d=Object.fromEntries([...new FormData(f)].filter(x=>typeof x[1]==='string'));
   const i=f.querySelector('[data-foto]');
   if(i){const n=+i.dataset.foto;if(i.files.length>n)return toast('Maksimal '+n+' foto.');toast('Menyiapkan foto...');try{d.foto=[];for(const x of i.files)d.foto.push(await kecil(x))}catch(x){return toast('Ada foto yang tidak terbaca. Gunakan JPG atau PNG.')}}
-  if(await jalan(f.dataset.f,d)){dlg.close();if(f.dataset.f==='masuk')view='beranda';gambar()}});
+  if(await jalan(f.dataset.f,d)){dlg.close();if(f.dataset.f==='masuk'){view='beranda';jejak(view)}gambar()}});
 document.addEventListener('change',e=>{if(e.target.id==='bln'){filt.bln=e.target.value;gambar()}});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='cari'){filt.cari=t.value;gambar();const c=$('cari');c.focus();c.setSelectionRange(c.value.length,c.value.length)}
   if('rp' in t.dataset){const n=t.value.replace(/\D/g,'');t.value=n?(+n).toLocaleString('id-ID'):''}});
+window.addEventListener('popstate',e=>{if(!D)return;if(dlg.open){dlg.close();jejak(view,1);return}view=V[e.state?.v]?e.state.v:'beranda';gambar();scrollTo(0,0)});
+jejak(view);
 setInterval(detak,1000);
 const mulai=async()=>{if(await jalan('awal'))gambar();else{$('v').innerHTML='<section><p>Data belum bisa dimuat.</p><div><button class="b" id="ulang">Coba lagi</button></div></section>';$('ulang').onclick=mulai}};
 mulai();
