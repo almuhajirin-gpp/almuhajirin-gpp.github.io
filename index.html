@@ -188,13 +188,15 @@ const hij=s=>{
   for(let i=AWAL.length-1;i>=0;i--)if(x>=AWAL[i][2]){const h=Math.round((hr(x)-hr(AWAL[i][2]))/864e5)+1;if(i<AWAL.length-1||h<=29)return{h,b:AWAL[i][1],t:AWAL[i][0]};break}
   const p=Object.fromEntries(hijF.formatToParts(hr(x)).map(a=>[a.type,parseInt(a.value)]));return{h:p.day,b:p.month,t:p.year}};
 const hijT=s=>{const x=hij(s);return x.h+' '+HB[x.b-1]+' '+x.t+' H'};
+const ULANG={pekan:'Tiap pekan',duapekan:'Tiap dua pekan',bulan:'Tiap bulan'};
+const jatuh=(k,s)=>{if(s<k.tanggal)return false;const a=hr(k.tanggal),b=hr(s),n=Math.round((b-a)/864e5);if(k.ulang==='pekan')return n%7===0;if(k.ulang==='duapekan')return n%14===0;if(k.ulang==='bulan'){const x=a.getUTCDate(),y=b.getUTCDate();return n%7===0&&(x>28?plus(b,7).getUTCMonth()!==b.getUTCMonth():Math.ceil(x/7)===Math.ceil(y/7))}return n===0};
 const acara=(dari,n)=>{
   const o=[];for(let i=0;i<n;i++){const s=iso(plus(hr(dari),i)),x=hij(s);
     ACARA.forEach(a=>{if(a[0]===x.b&&a[1]===x.h)o.push({tanggal:s,judul:a[2],libur:a[3],ket:hijT(s)})});
     if(x.h===13&&x.b!==9&&x.b!==12)o.push({tanggal:s,judul:'Puasa Ayyamul Bidh (13-15)',ket:hijT(s)});
-    D.kegiatan.forEach(k=>{if(k.tanggal===s)o.push({...k,ket:[k.jam,k.tempat,k.keterangan].filter(Boolean).join(' · '),kita:1})})}
+    D.kegiatan.forEach(k=>{if(jatuh(k,s))o.push({...k,tanggal:s,ket:[k.jam,k.tempat,ULANG[k.ulang],k.keterangan].filter(Boolean).join(' · '),kita:1})})}
   return o};
-const liA=a=>'<li><div class="dt num">'+hr(a.tanggal).getUTCDate()+'<small>'+BLN[hr(a.tanggal).getUTCMonth()].slice(0,3)+'</small></div><div><b>'+E(a.judul)+'</b><p class="mute small">'+HARI[hr(a.tanggal).getUTCDay()]+' · '+E(a.ket)+'</p></div>'+(a.libur?'<span class="tag h">Libur</span>':a.kita?'<span class="tag">Musholla</span>':'')+(a.kita&&urus()&&view==='kalender'?tb('kegiatanHapus',{id:a.id},'Hapus','x','Hapus kegiatan ini?'):'')+'</li>';
+const liA=a=>'<li><div class="dt num">'+hr(a.tanggal).getUTCDate()+'<small>'+BLN[hr(a.tanggal).getUTCMonth()].slice(0,3)+'</small></div><div><b>'+E(a.judul)+'</b><p class="mute small">'+HARI[hr(a.tanggal).getUTCDay()]+' · '+E(a.ket)+'</p></div>'+(a.libur?'<span class="tag h">Libur</span>':a.kita?'<span class="tag">Musholla</span>':'')+(a.kita&&urus()&&view==='kalender'?tb('kegiatanHapus',{id:a.id},'Hapus','x',a.ulang?'Hapus kegiatan ini? Semua pengulangannya ikut terhapus.':'Hapus kegiatan ini?'):'')+'</li>';
 const tb=(aksi,d,t,c='',tanya='')=>'<button class="b '+c+'" data-a="'+aksi+'" data-d="'+E(JSON.stringify(d))+'" data-q="'+E(tanya)+'">'+E(t)+'</button>';
 const go=(v,t,c='s')=>'<button class="b '+c+'" data-go="'+v+'">'+t+'</button>';
 const buka=(n,t,c='s',x='')=>'<button class="b '+c+'" data-dlg="'+n+'" data-x="'+E(x)+'">'+t+'</button>';
@@ -206,7 +208,7 @@ const tad=()=>{const s=new Map(D.tadarus.map(t=>[t.surah,t])),sel=SURAH.filter(x
 
 /* ===== Halaman ===== */
 const V={
-beranda(){const k=kini(),h=wib().getUTCDay(),t=tad(),ac=acara(k.t,75).slice(0,4);
+beranda(){const k=kini(),h=wib().getUTCDay(),t=tad(),ac=acara(k.t,75).filter((a,i,s)=>!a.id||s.findIndex(b=>b.id===a.id)===i).slice(0,5);
   return (D.atur.pengumuman?'<div class="info"><b>Pengumuman</b>\n'+E(D.atur.pengumuman)+'</div>':'')+
   '<section><h2>Shalat hari ini</h2><div class="wk">'+WAKTU.map(w=>'<div class="'+(w===k.n&&!k.besok?'on':'')+'">'+w+'<b>'+jm(k.j[w])+'</b></div>').join('')+'</div><p class="mute small">Imsak '+jm(k.j.Imsak)+' · Terbit '+jm(k.j.Terbit)+' · wilayah Cibinong, Kab. Bogor</p></section>'+
   '<div class="two"><section><h2>Imam '+HARI[h]+' ini</h2>'+(D.imam.some(r=>+r.hari===h&&r.imam)?'<ul class="l">'+WAKTU.map(w=>'<li><span class="mute" style="width:70px">'+w+'</span><b>'+E(im(h,w).imam||'Belum diisi')+'</b></li>').join('')+'</ul>':kosong('Jadwal imam hari ini belum diisi pengurus.'))+'<div>'+go('imam','Jadwal sepekan')+'</div></section>'+
@@ -268,7 +270,7 @@ const tgl=()=>'<label>Tanggal<input id="f-tgl" type="date" name="tanggal" requir
 const F=(n,l,x='')=>'<label>'+l+'<input id="f-'+n+'" name="'+n+'" '+x+'></label>',A=(n,l,x='')=>'<label>'+l+'<textarea id="f-'+n+'" name="'+n+'" '+x+'></textarea></label>';
 const DLG={
 kas:()=>['Catat transaksi','kasTambah',tgl()+'<label>Jenis<select id="f-jenis" name="jenis"><option value="masuk">Uang masuk</option><option value="keluar">Uang keluar</option></select></label>'+F('kategori','Kategori','required list="kat" maxlength="40"')+'<datalist id="kat"><option>Infaq kotak amal<option>Infaq transfer<option>Listrik dan air<option>Kebersihan<option>Perawatan<option>Kegiatan</datalist>'+F('jumlah','Jumlah (Rp)','required inputmode="numeric" data-rp')+F('keterangan','Keterangan','maxlength="200"')+'<p class="mute small">Laporan ini terbuka untuk umum. Tulis donatur sebagai "Hamba Allah" kecuali ia mengizinkan namanya dicantumkan.</p>'],
-kegiatan:()=>['Tambah kegiatan','kegiatanTambah',F('judul','Nama kegiatan','required maxlength="100"')+tgl()+F('jam','Jam','placeholder="Misalnya bada Isya"')+F('tempat','Tempat')+A('keterangan','Keterangan')],
+kegiatan:()=>['Tambah kegiatan','kegiatanTambah',F('judul','Nama kegiatan','required maxlength="100"')+tgl()+'<label>Pengulangan<select id="f-ulang" name="ulang"><option value="">Sekali saja</option><option value="pekan">Tiap pekan di hari yang sama</option><option value="duapekan">Tiap dua pekan</option><option value="bulan">Tiap bulan, misalnya Ahad kedua</option></select></label><p class="mute small">Untuk kegiatan rutin, isi tanggal pertemuan yang pertama.</p>'+F('jam','Jam','placeholder="Misalnya bada Isya"')+F('tempat','Tempat')+A('keterangan','Keterangan')],
 doa:()=>['Tambah doa','doaTambah',F('judul','Judul','required')+A('arab','Teks Arab','required dir="rtl" class="ar" style="font-size:22px"')+A('latin','Latin')+A('arti','Arti','required')+F('sumber','Sumber')],
 dok:()=>['Unggah dokumentasi','dokTambah',F('judul','Nama kegiatan','required maxlength="100"')+tgl()+'<label>Foto (maksimal 8)<input id="f-foto" type="file" accept="image/*" multiple data-foto="8"></label>'+F('tautan','Link video (opsional)','type="url"')+A('keterangan','Keterangan')+'<p class="mute small">Foto dapat dilihat siapa pun yang membuka aplikasi ini.</p>'],
 qris:()=>['Unggah QRIS','qrisSimpan','<label>Gambar QRIS<input id="f-foto" type="file" accept="image/*" data-foto="1" required></label>'],
