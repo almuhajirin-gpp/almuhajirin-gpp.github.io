@@ -108,6 +108,7 @@ details{border-top:1px solid var(--line)}summary{padding:14px 0;font-weight:600;
 .ar{font:400 29px/2.1 Amiri,"Traditional Arabic",serif;direction:rtl;text-align:right}
 .gal{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,330px);gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;scroll-snap-align:start;background:var(--soft)}
 .cal2{background:var(--soft);border-radius:16px;padding:18px;display:grid;gap:12px;align-content:start}
+.vid{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:18px;align-items:center}.vid video{width:100%;aspect-ratio:9/16;border-radius:14px;background:#0b5563;display:block}.vid>div{display:grid;gap:9px;justify-items:stretch;max-width:320px}
 .info{background:var(--main);color:var(--onmain);border-radius:16px;padding:18px;white-space:pre-line}
 </style>
 <nav id="nav" aria-label="Menu utama"></nav>
@@ -156,7 +157,7 @@ const $=i=>document.getElementById(i);
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
 const p2=n=>String(n).padStart(2,'0');
-const HTTPS='https:'+'/'+'/';
+const HTTPS='https:'+'/'+'/',SITUS=HTTPS+'almuhajirin-gpp.github.io/';
 /* Semua tanggal dihitung dalam WIB: objek Date yang bagian UTC-nya berisi waktu WIB. */
 const wib=()=>new Date(Date.now()+252e5);
 const iso=d=>d.toISOString().slice(0,10);
@@ -215,6 +216,7 @@ beranda(){const k=kini(),h=wib().getUTCDay(),t=tad(),ac=acara(k.t,75).filter((a,
   '<section><h2>Agenda terdekat</h2><ul class="l">'+ac.map(liA).join('')+'</ul><div>'+go('kalender','Buka kalender')+'</div></section></div>'+
   '<div class="two"><section class="cal2"><h3>Saldo kas musholla</h3><p class="saldo">'+rp(saldo())+'</p><div class="row">'+go('kas','Lihat laporan','')+go('infaq','Infaq','h')+'</div></section>'+
   '<section class="cal2"><h3>Tadarus, khatam ke-'+E(D.atur.putaran||1)+'</h3><p><b style="font-size:24px">'+t.sel+'</b> dari 114 surat selesai</p><div class="prog"><i style="width:'+t.ay/AYAT*100+'%"></i></div><div>'+go('tadarus','Pilih surat','')+'</div></section></div>'+
+  '<section><h2>Video panduan</h2><div class="vid"><video id="vid" controls preload="none" poster="'+SITUS+'panduan.jpg" src="'+SITUS+'panduan.mp4" aria-label="Video panduan aplikasi"></video><div><p>Ketuk bagian yang ingin ditonton.</p>'+[['Warga',5.1],['Pengurus',214.5],['Bendahara',323],['Admin',414.9]].map(v=>'<button class="b s" data-vid="'+v[1]+'">'+v[0]+'</button>').join('')+'<p class="mute small">Tanpa suara. Nama dan angka di video hanya contoh.</p></div></div></section>'+
   '<section><h2>Semua layanan</h2>'+V.grid()+'</section>'},
 grid(){return '<div class="menu">'+MENU.concat(boleh('admin')?[['atur','Pengaturan','atur'],['warga','Kelola akun','imam']]:[]).map(m=>'<button data-go="'+m[0]+'">'+ik(m[2])+m[1]+'</button>').join('')+'</div>'},
 menu(){return '<h1>Menu</h1>'+V.grid()},
@@ -322,6 +324,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
   else if(d.dlg)bukaDlg(d.dlg,d.x);
   else if('ya' in d){const j=jawab;jawab=null;dlg.close();j?.(true)}
   else if('tutup' in d)dlg.close();
+  else if(d.vid){const v=$('vid'),s=+d.vid;if(v.readyState<1){v.addEventListener('loadedmetadata',()=>{v.currentTime=s},{once:true});v.load()}else v.currentTime=s;v.play().catch(()=>toast('Video belum bisa diputar. Periksa internet.'));try{v.requestFullscreen?.().catch(()=>{})}catch(x){}}
   else if(d.a){if(d.q&&!await tanya(d.q))return;if(await jalan(d.a,JSON.parse(d.d)))gambar()}
   else if(d.hari){filt.hari=+d.hari;gambar()}
   else if(d.st){filt.st=d.st;gambar()}
